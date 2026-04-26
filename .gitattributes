@@ -1,0 +1,16 @@
+/.github            export-ignore
+/.gitignore         export-ignore
+/.php-cs-fixer.php  export-ignore
+/.php-cs-fixer.cache export-ignore
+/.phpcs.xml         export-ignore
+/.phpunit.result.cache export-ignore
+/.phpunit.cache     export-ignore
+/.rector-cache      export-ignore
+/Dockerfile         export-ignore
+/docker-compose.yml export-ignore
+/Makefile           export-ignore
+/phpstan.neon       export-ignore
+/phpunit.xml        export-ignore
+/rector.php         export-ignore
+/tests              export-ignore
+/COMPARISON.md      export-ignore

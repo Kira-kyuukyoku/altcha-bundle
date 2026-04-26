@@ -1,0 +1,14 @@
+{% block altcha_widget %}
+    {{- block('hidden_widget') -}}
+    <altcha-widget
+        name="{{ full_name }}"
+        challenge="{{ challenge_url }}"
+        auto="{{ auto }}"
+        {% if language is defined and language is not null %}language="{{ language }}" {% endif %}
+        {% if theme is defined and theme is not null %}theme="{{ theme }}" {% endif %}
+        {% if display is defined and display is not null %}display="{{ display }}" {% endif %}
+        {% if altcha_type is defined and altcha_type is not null %}type="{{ altcha_type }}" {% endif %}
+        {% if workers is defined and workers is not null %}workers="{{ workers }}" {% endif %}
+        {% if configuration is defined and configuration is not null %}configuration="{{ configuration|json_encode|escape('html_attr') }}" {% endif %}
+    ></altcha-widget>
+{% endblock altcha_widget %}

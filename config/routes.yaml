@@ -1,0 +1,4 @@
+altcha_challenge:
+    path: /altcha/challenge
+    controller: KiraKyuukyoku\AltchaBundle\Controller\ChallengeController
+    methods: [GET]

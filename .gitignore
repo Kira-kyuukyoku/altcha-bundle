@@ -1,0 +1,7 @@
+/vendor/
+/composer.lock
+/.docker/
+/.php-cs-fixer.cache
+/.phpunit.result.cache
+/.phpunit.cache/
+/.rector-cache/
