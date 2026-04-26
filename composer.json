@@ -1,0 +1,57 @@
+{
+    "name": "kira-kyuukyoku/altcha-bundle",
+    "description": "Altcha proof-of-work CAPTCHA integration for Symfony — GDPR-compliant, RGAA-accessible, self-hosted.",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "keywords": ["symfony", "bundle", "captcha", "altcha", "privacy", "gdpr", "rgpd", "accessibility", "rgaa"],
+    "authors": [
+        {
+            "name": "Kira-kyuukyoku",
+            "homepage": "https://www.nekoro.fr",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/Kira-kyuukyoku/altcha-bundle/issues",
+        "source": "https://github.com/Kira-kyuukyoku/altcha-bundle"
+    },
+    "suggest": {
+        "symfony/asset-mapper": "For automatic AssetMapper integration (auto-detected when installed).",
+        "symfony/rate-limiter": "For rate limiting the /altcha/challenge endpoint."
+    },
+    "require": {
+        "php": ">=8.2",
+        "altcha-org/altcha": "^2.0",
+        "symfony/cache": "^6.4 || ^7.0 || ^8.0",
+        "symfony/form": "^6.4 || ^7.0 || ^8.0",
+        "symfony/framework-bundle": "^6.4 || ^7.0 || ^8.0",
+        "symfony/translation": "^6.4 || ^7.0 || ^8.0",
+        "symfony/twig-bundle": "^6.4 || ^7.0 || ^8.0",
+        "symfony/validator": "^6.4 || ^7.0 || ^8.0",
+        "symfony/yaml": "^6.4 || ^7.0 || ^8.0",
+        "twig/twig": "^3.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^11.0",
+        "rector/rector": "^2.0",
+        "roave/security-advisories": "dev-latest",
+        "squizlabs/php_codesniffer": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "KiraKyuukyoku\\AltchaBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "KiraKyuukyoku\\AltchaBundle\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
