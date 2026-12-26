@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - Unreleased
+
+### Fixed
+- The form theme is now registered: `form_row(form.altcha)` renders the `<altcha-widget>` instead of an empty hidden input
+- AssetMapper is now detected when installed (the previous check always returned `false`)
+- AssetMapper import uses `altcha/i18n`, the former `altcha/dist/altcha.i18n.js` path does not exist in altcha 3. Run `php bin/console importmap:require altcha/i18n`, or set `script_url` to keep a script URL
+
+### Changed
+- The default CDN URL is pinned to altcha v3
+- Requires `altcha-org/altcha` ^2.5 (security fixes)
+- CI runs against Symfony 6.4, 7.4 and 8.2
+
 ## [1.0.0] - 2026-04-26
 
 ### Added
@@ -52,4 +64,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `suggest` section: `symfony/asset-mapper`, `symfony/rate-limiter`
 - Support links (issues, source) in `composer.json`
 
+[1.0.1]: https://github.com/kira-kyuukyoku/altcha-bundle/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/kira-kyuukyoku/altcha-bundle/releases/tag/v1.0.0

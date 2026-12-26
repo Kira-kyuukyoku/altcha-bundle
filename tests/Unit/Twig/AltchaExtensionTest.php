@@ -241,7 +241,7 @@ final class AltchaExtensionTest extends TestCase
         $html = (new AltchaExtension($this->router, null))->renderScript();
 
         $this->assertStringContainsString('type="module"', $html);
-        $this->assertStringContainsString('cdn.jsdelivr.net/npm/altcha', $html);
+        $this->assertStringContainsString('cdn.jsdelivr.net/npm/altcha@3/', $html);
         $this->assertStringContainsString('altcha.i18n.min.js', $html);
     }
 
@@ -264,7 +264,7 @@ final class AltchaExtensionTest extends TestCase
         $html = (new AltchaExtension($this->router, null, useAssetMapper: true))->renderScript(nonce: 'abc123');
 
         $this->assertStringContainsString('nonce="abc123"', $html);
-        $this->assertStringContainsString("import 'altcha/dist/altcha.i18n.js'", $html);
+        $this->assertStringContainsString("import 'altcha/i18n'", $html);
     }
 
     public function testRenderScriptEscapesXssInUrl(): void
@@ -278,7 +278,7 @@ final class AltchaExtensionTest extends TestCase
     {
         $html = (new AltchaExtension($this->router, null, useAssetMapper: true))->renderScript();
 
-        $this->assertStringContainsString("import 'altcha/dist/altcha.i18n.js'", $html);
+        $this->assertStringContainsString("import 'altcha/i18n'", $html);
         $this->assertStringNotContainsString('src=', $html);
     }
 
@@ -287,6 +287,6 @@ final class AltchaExtensionTest extends TestCase
         $html = (new AltchaExtension($this->router, '/build/js/altcha.min.js', useAssetMapper: true))->renderScript();
 
         $this->assertStringContainsString('src="/build/js/altcha.min.js"', $html);
-        $this->assertStringNotContainsString("import 'altcha/dist/altcha.i18n.js'", $html);
+        $this->assertStringNotContainsString("import 'altcha/i18n'", $html);
     }
 }

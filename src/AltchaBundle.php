@@ -6,26 +6,20 @@ namespace KiraKyuukyoku\AltchaBundle;
 
 use KiraKyuukyoku\AltchaBundle\Enum\Complexity;
 use KiraKyuukyoku\AltchaBundle\Service\VerificationService;
+use Symfony\Component\AssetMapper\AssetMapperInterface;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 
-final class AltchaBundle extends AbstractBundle implements PrependExtensionInterface
+final class AltchaBundle extends AbstractBundle
 {
-    public function prepend(ContainerBuilder $container): void
+    public function prependExtension(ContainerConfigurator $container, ContainerBuilder $builder): void
     {
-        $container->prependExtensionConfig('framework', [
-            'translator' => [
-                'paths' => [\dirname($this->getPath()) . '/translations'],
-            ],
-        ]);
-
-        $container->prependExtensionConfig('twig', [
-            'paths' => [\dirname($this->getPath()) . '/templates' => 'Altcha'],
+        // Templates (@Altcha) and translations are discovered by Symfony; only the form theme needs registering.
+        $builder->prependExtensionConfig('twig', [
             'form_themes' => ['@Altcha/form/altcha.html.twig'],
         ]);
     }
@@ -73,7 +67,7 @@ final class AltchaBundle extends AbstractBundle implements PrependExtensionInter
             ->set('altcha.complexity', $config['complexity'])
             ->set('altcha.expiration', $config['expiration'])
             ->set('altcha.script_url', $config['script_url'])
-            ->set('altcha.use_asset_mapper', class_exists(\Symfony\Component\AssetMapper\AssetMapperInterface::class));
+            ->set('altcha.use_asset_mapper', interface_exists(AssetMapperInterface::class));
 
         $cachePool = $config['cache_pool'];
         \assert(\is_string($cachePool));

@@ -10,7 +10,7 @@ use Twig\TwigFunction;
 
 final class AltchaExtension extends AbstractExtension
 {
-    private const DEFAULT_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/altcha/dist/main/altcha.i18n.min.js';
+    private const DEFAULT_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/altcha@3/dist/main/altcha.i18n.min.js';
 
     public function __construct(
         private readonly UrlGeneratorInterface $router,
@@ -153,7 +153,7 @@ final class AltchaExtension extends AbstractExtension
 
         if ($this->useAssetMapper && null === $this->scriptUrl) {
             return \sprintf(
-                '<script type="module"%s>import \'altcha/dist/altcha.i18n.js\';</script>',
+                '<script type="module"%s>import \'altcha/i18n\';</script>',
                 $nonceAttr,
             );
         }
