@@ -1,7 +1,7 @@
 # kira-kyuukyoku/altcha-bundle
 
 ![CI](https://github.com/Kira-kyuukyoku/altcha-bundle/actions/workflows/tests.yml/badge.svg?branch=main)
-![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue)
+![PHP](https://img.shields.io/badge/PHP-8.4%2B-blue)
 ![Symfony](https://img.shields.io/badge/Symfony-6.4%20%7C%207.x%20%7C%208.x-black)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -9,7 +9,7 @@ Symfony bundle integrating [Altcha](https://altcha.org) — a proof-of-work CAPT
 
 This bundle covers the core proof-of-work flow (challenge generation, HMAC signing, PBKDF2 verification, anti-replay protection). It intentionally does not implement the [Altcha Sentinel](https://altcha.org/docs/api/sentinel/) feature, which relies on Altcha's external API and would break GDPR compliance.
 
-**Requires:** PHP 8.2+ · Symfony 6.4, 7.x or 8.x
+**Requires:** PHP 8.4+ · Symfony 6.4, 7.x or 8.x
 
 ## Table of contents
 

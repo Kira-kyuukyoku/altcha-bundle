@@ -16,7 +16,7 @@ final class TestKernel extends Kernel
 {
     use MicroKernelTrait;
 
-    public const HMAC_KEY = '0000000000000000000000000000000000000000000000000000000000000000';
+    public const string HMAC_KEY = '0000000000000000000000000000000000000000000000000000000000000000';
 
     /**
      * @param array<string, mixed> $altchaConfig

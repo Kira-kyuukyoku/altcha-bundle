@@ -5,25 +5,27 @@ declare(strict_types=1);
 namespace KiraKyuukyoku\AltchaBundle\Tests\Unit\Twig;
 
 use KiraKyuukyoku\AltchaBundle\Twig\AltchaExtension;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 final class AltchaExtensionTest extends TestCase
 {
-    private UrlGeneratorInterface&MockObject $router;
+    private UrlGeneratorInterface&Stub $router;
 
     protected function setUp(): void
     {
-        $this->router = $this->createMock(UrlGeneratorInterface::class);
-        $this->router->method('generate')
-            ->with('altcha_challenge')
-            ->willReturn('/altcha/challenge');
+        $this->router = $this->createStub(UrlGeneratorInterface::class);
+        $this->router->method('generate')->willReturnCallback(
+            static fn (string $route): string => match ($route) {
+                'altcha_challenge' => '/altcha/challenge',
+            },
+        );
     }
 
     public function testRenderWidgetContainsRequiredAttributes(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget();
+        $html = new AltchaExtension($this->router, null)->renderWidget();
 
         $this->assertStringContainsString('name="altcha"', $html);
         $this->assertStringContainsString('challenge="/altcha/challenge"', $html);
@@ -32,14 +34,14 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithCustomName(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(name: 'contact[altcha]');
+        $html = new AltchaExtension($this->router, null)->renderWidget(name: 'contact[altcha]');
 
         $this->assertStringContainsString('name="contact[altcha]"', $html);
     }
 
     public function testRenderWidgetWithAutoOff(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(auto: 'off');
+        $html = new AltchaExtension($this->router, null)->renderWidget(auto: 'off');
 
         $this->assertStringContainsString('auto="off"', $html);
         $this->assertStringNotContainsString('auto="onsubmit"', $html);
@@ -47,14 +49,14 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithAutoOnfocus(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(auto: 'onfocus');
+        $html = new AltchaExtension($this->router, null)->renderWidget(auto: 'onfocus');
 
         $this->assertStringContainsString('auto="onfocus"', $html);
     }
 
     public function testRenderWidgetEscapesXssInName(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(name: '"xss"');
+        $html = new AltchaExtension($this->router, null)->renderWidget(name: '"xss"');
 
         $this->assertStringNotContainsString('"xss"', $html);
         $this->assertStringContainsString('&quot;xss&quot;', $html);
@@ -62,21 +64,21 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithId(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(id: 'altcha-login');
+        $html = new AltchaExtension($this->router, null)->renderWidget(id: 'altcha-login');
 
         $this->assertStringContainsString('id="altcha-login"', $html);
     }
 
     public function testRenderWidgetWithoutIdHasNoIdAttribute(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget();
+        $html = new AltchaExtension($this->router, null)->renderWidget();
 
         $this->assertStringNotContainsString('id=', $html);
     }
 
     public function testRenderWidgetEscapesXssInId(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(id: '"xss"');
+        $html = new AltchaExtension($this->router, null)->renderWidget(id: '"xss"');
 
         $this->assertStringNotContainsString('"xss"', $html);
         $this->assertStringContainsString('&quot;xss&quot;', $html);
@@ -85,7 +87,7 @@ final class AltchaExtensionTest extends TestCase
     public function testRenderWidgetWithStrings(): void
     {
         $strings = ['label' => 'Je ne suis pas un robot', 'verified' => 'Vérifié'];
-        $html = (new AltchaExtension($this->router, null))->renderWidget(strings: $strings);
+        $html = new AltchaExtension($this->router, null)->renderWidget(strings: $strings);
 
         $this->assertStringContainsString('configuration="', $html);
         $this->assertStringContainsString('Je ne suis pas un robot', $html);
@@ -94,7 +96,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithoutStringsHasNoStringsInConfiguration(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget();
+        $html = new AltchaExtension($this->router, null)->renderWidget();
 
         $this->assertStringNotContainsString('"strings"', $html);
     }
@@ -102,7 +104,7 @@ final class AltchaExtensionTest extends TestCase
     public function testRenderWidgetStringsJsonIsHtmlEncoded(): void
     {
         $strings = ['label' => 'I\'m not a robot'];
-        $html = (new AltchaExtension($this->router, null))->renderWidget(strings: $strings);
+        $html = new AltchaExtension($this->router, null)->renderWidget(strings: $strings);
 
         $this->assertStringContainsString('configuration="', $html);
         $this->assertStringNotContainsString('configuration=\'', $html);
@@ -110,7 +112,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithHidelogo(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(hidelogo: true);
+        $html = new AltchaExtension($this->router, null)->renderWidget(hidelogo: true);
 
         $this->assertStringContainsString('configuration="', $html);
         $this->assertStringContainsString('hideLogo', $html);
@@ -118,7 +120,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithHidefooter(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(hidefooter: true);
+        $html = new AltchaExtension($this->router, null)->renderWidget(hidefooter: true);
 
         $this->assertStringContainsString('configuration="', $html);
         $this->assertStringContainsString('hideFooter', $html);
@@ -126,7 +128,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithoutHideBrandingHasNoHideInConfiguration(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget();
+        $html = new AltchaExtension($this->router, null)->renderWidget();
 
         $this->assertStringNotContainsString('hideLogo', $html);
         $this->assertStringNotContainsString('hideFooter', $html);
@@ -134,42 +136,42 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithLanguage(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(language: 'fr');
+        $html = new AltchaExtension($this->router, null)->renderWidget(language: 'fr');
 
         $this->assertStringContainsString('language="fr"', $html);
     }
 
     public function testRenderWidgetWithTheme(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(theme: 'dark');
+        $html = new AltchaExtension($this->router, null)->renderWidget(theme: 'dark');
 
         $this->assertStringContainsString('theme="dark"', $html);
     }
 
     public function testRenderWidgetWithDisplay(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(display: 'floating');
+        $html = new AltchaExtension($this->router, null)->renderWidget(display: 'floating');
 
         $this->assertStringContainsString('display="floating"', $html);
     }
 
     public function testRenderWidgetWithType(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(type: 'switch');
+        $html = new AltchaExtension($this->router, null)->renderWidget(type: 'switch');
 
         $this->assertStringContainsString('type="switch"', $html);
     }
 
     public function testRenderWidgetWithWorkers(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(workers: 2);
+        $html = new AltchaExtension($this->router, null)->renderWidget(workers: 2);
 
         $this->assertStringContainsString('workers="2"', $html);
     }
 
     public function testRenderWidgetWithTimeout(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(timeout: 30000);
+        $html = new AltchaExtension($this->router, null)->renderWidget(timeout: 30000);
 
         $this->assertStringContainsString('configuration="', $html);
         $this->assertStringContainsString('&quot;timeout&quot;:30000', $html);
@@ -177,7 +179,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithValidationMessage(): void
     {
-        $html = (new AltchaExtension($this->router, null))
+        $html = new AltchaExtension($this->router, null)
             ->renderWidget(validationMessage: 'Please complete the CAPTCHA');
 
         $this->assertStringContainsString('configuration="', $html);
@@ -187,7 +189,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithConfiguration(): void
     {
-        $html = (new AltchaExtension($this->router, null))
+        $html = new AltchaExtension($this->router, null)
             ->renderWidget(configuration: ['minDuration' => 1000]);
 
         $this->assertStringContainsString('configuration="', $html);
@@ -196,7 +198,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithDebug(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(debug: true);
+        $html = new AltchaExtension($this->router, null)->renderWidget(debug: true);
 
         $this->assertStringContainsString('configuration="', $html);
         $this->assertStringContainsString('&quot;debug&quot;:true', $html);
@@ -204,7 +206,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetWithTest(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget(test: true);
+        $html = new AltchaExtension($this->router, null)->renderWidget(test: true);
 
         $this->assertStringContainsString('configuration="', $html);
         $this->assertStringContainsString('&quot;test&quot;:true', $html);
@@ -212,7 +214,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetDebugAndTestAbsentByDefault(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderWidget();
+        $html = new AltchaExtension($this->router, null)->renderWidget();
 
         $this->assertStringNotContainsString('"debug"', $html);
         $this->assertStringNotContainsString('"test"', $html);
@@ -220,7 +222,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetConfigurationMergesOverridesWithUserConfig(): void
     {
-        $html = (new AltchaExtension($this->router, null))
+        $html = new AltchaExtension($this->router, null)
             ->renderWidget(timeout: 30000, configuration: ['minDuration' => 500]);
 
         $this->assertStringContainsString('&quot;timeout&quot;:30000', $html);
@@ -229,7 +231,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderWidgetUserConfigurationOverridesNamedParams(): void
     {
-        $html = (new AltchaExtension($this->router, null))
+        $html = new AltchaExtension($this->router, null)
             ->renderWidget(timeout: 30000, configuration: ['timeout' => 60000]);
 
         $this->assertStringContainsString('&quot;timeout&quot;:60000', $html);
@@ -238,7 +240,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderScriptUsesJsDelivrByDefault(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderScript();
+        $html = new AltchaExtension($this->router, null)->renderScript();
 
         $this->assertStringContainsString('type="module"', $html);
         $this->assertStringContainsString('cdn.jsdelivr.net/npm/altcha@3/', $html);
@@ -247,21 +249,21 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderScriptUsesCustomUrl(): void
     {
-        $html = (new AltchaExtension($this->router, 'https://cdn.example.com/altcha.min.js'))->renderScript();
+        $html = new AltchaExtension($this->router, 'https://cdn.example.com/altcha.min.js')->renderScript();
 
         $this->assertStringContainsString('https://cdn.example.com/altcha.min.js', $html);
     }
 
     public function testRenderScriptAddsNonceAttribute(): void
     {
-        $html = (new AltchaExtension($this->router, null))->renderScript(nonce: 'abc123');
+        $html = new AltchaExtension($this->router, null)->renderScript(nonce: 'abc123');
 
         $this->assertStringContainsString('nonce="abc123"', $html);
     }
 
     public function testRenderScriptAddsNonceOnAssetMapperInlineScript(): void
     {
-        $html = (new AltchaExtension($this->router, null, useAssetMapper: true))->renderScript(nonce: 'abc123');
+        $html = new AltchaExtension($this->router, null, useAssetMapper: true)->renderScript(nonce: 'abc123');
 
         $this->assertStringContainsString('nonce="abc123"', $html);
         $this->assertStringContainsString("import 'altcha/i18n'", $html);
@@ -269,14 +271,14 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderScriptEscapesXssInUrl(): void
     {
-        $html = (new AltchaExtension($this->router, '"><script>alert(1)</script>'))->renderScript();
+        $html = new AltchaExtension($this->router, '"><script>alert(1)</script>')->renderScript();
 
         $this->assertStringNotContainsString('<script>', $html);
     }
 
     public function testRenderScriptUsesImportWithAssetMapper(): void
     {
-        $html = (new AltchaExtension($this->router, null, useAssetMapper: true))->renderScript();
+        $html = new AltchaExtension($this->router, null, useAssetMapper: true)->renderScript();
 
         $this->assertStringContainsString("import 'altcha/i18n'", $html);
         $this->assertStringNotContainsString('src=', $html);
@@ -284,7 +286,7 @@ final class AltchaExtensionTest extends TestCase
 
     public function testRenderScriptUsesCustomUrlEvenWithAssetMapper(): void
     {
-        $html = (new AltchaExtension($this->router, '/build/js/altcha.min.js', useAssetMapper: true))->renderScript();
+        $html = new AltchaExtension($this->router, '/build/js/altcha.min.js', useAssetMapper: true)->renderScript();
 
         $this->assertStringContainsString('src="/build/js/altcha.min.js"', $html);
         $this->assertStringNotContainsString("import 'altcha/i18n'", $html);

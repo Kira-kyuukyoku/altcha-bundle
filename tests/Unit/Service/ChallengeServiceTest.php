@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 final class ChallengeServiceTest extends TestCase
 {
-    private const HMAC_KEY = '0000000000000000000000000000000000000000000000000000000000000000';
+    private const string HMAC_KEY = '0000000000000000000000000000000000000000000000000000000000000000';
 
     public function testCreateChallengeReturnsExpectedStructure(): void
     {

@@ -14,8 +14,8 @@ return (new Config())
     ->setRules([
         '@Symfony' => true,
         '@Symfony:risky' => true,
-        '@PHP82Migration' => true,
-        '@PHP82Migration:risky' => true,
+        '@PHP8x4Migration' => true,
+        '@PHP8x2Migration:risky' => true,
         'concat_space' => ['spacing' => 'one'],
         'declare_strict_types' => true,
         'ordered_imports' => ['sort_algorithm' => 'alpha'],
