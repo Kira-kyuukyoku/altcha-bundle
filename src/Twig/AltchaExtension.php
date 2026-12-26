@@ -10,7 +10,7 @@ use Twig\TwigFunction;
 
 final class AltchaExtension extends AbstractExtension
 {
-    private const DEFAULT_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/altcha@3/dist/main/altcha.i18n.min.js';
+    private const string DEFAULT_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/altcha@3/dist/main/altcha.i18n.min.js';
 
     public function __construct(
         private readonly UrlGeneratorInterface $router,

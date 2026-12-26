@@ -6,17 +6,17 @@ namespace KiraKyuukyoku\AltchaBundle\Tests\Unit\Controller;
 
 use KiraKyuukyoku\AltchaBundle\Controller\ChallengeController;
 use KiraKyuukyoku\AltchaBundle\Service\ChallengeServiceInterface;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 final class ChallengeControllerTest extends TestCase
 {
-    private ChallengeServiceInterface&MockObject $challengeService;
+    private ChallengeServiceInterface&Stub $challengeService;
     private ChallengeController $controller;
 
     protected function setUp(): void
     {
-        $this->challengeService = $this->createMock(ChallengeServiceInterface::class);
+        $this->challengeService = $this->createStub(ChallengeServiceInterface::class);
         $this->controller = new ChallengeController($this->challengeService);
     }
 

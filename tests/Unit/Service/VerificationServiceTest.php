@@ -10,7 +10,7 @@ use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 final class VerificationServiceTest extends TestCase
 {
-    private const HMAC_KEY = '0000000000000000000000000000000000000000000000000000000000000000';
+    private const string HMAC_KEY = '0000000000000000000000000000000000000000000000000000000000000000';
 
     private function makeService(): VerificationService
     {

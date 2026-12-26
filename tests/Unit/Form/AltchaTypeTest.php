@@ -6,7 +6,7 @@ namespace KiraKyuukyoku\AltchaBundle\Tests\Unit\Form;
 
 use KiraKyuukyoku\AltchaBundle\Form\AltchaType;
 use KiraKyuukyoku\AltchaBundle\Validator\Altcha;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
@@ -15,15 +15,17 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 final class AltchaTypeTest extends TestCase
 {
-    private UrlGeneratorInterface&MockObject $router;
+    private UrlGeneratorInterface&Stub $router;
     private AltchaType $type;
 
     protected function setUp(): void
     {
-        $this->router = $this->createMock(UrlGeneratorInterface::class);
-        $this->router->method('generate')
-            ->with('altcha_challenge')
-            ->willReturn('/altcha/challenge');
+        $this->router = $this->createStub(UrlGeneratorInterface::class);
+        $this->router->method('generate')->willReturnCallback(
+            static fn (string $route): string => match ($route) {
+                'altcha_challenge' => '/altcha/challenge',
+            },
+        );
 
         $this->type = new AltchaType($this->router);
     }
@@ -65,7 +67,7 @@ final class AltchaTypeTest extends TestCase
     public function testBuildViewSetsRequiredVars(): void
     {
         $view = new FormView();
-        $form = $this->createMock(FormInterface::class);
+        $form = $this->createStub(FormInterface::class);
 
         $this->type->buildView($view, $form, $this->defaultOptions());
 
@@ -79,7 +81,7 @@ final class AltchaTypeTest extends TestCase
     public function testBuildViewWithAutoOff(): void
     {
         $view = new FormView();
-        $form = $this->createMock(FormInterface::class);
+        $form = $this->createStub(FormInterface::class);
 
         $this->type->buildView($view, $form, $this->defaultOptions(['auto' => 'off']));
 
@@ -90,7 +92,7 @@ final class AltchaTypeTest extends TestCase
     {
         $strings = ['label' => 'Je ne suis pas un robot', 'verified' => 'Vérifié'];
         $view = new FormView();
-        $form = $this->createMock(FormInterface::class);
+        $form = $this->createStub(FormInterface::class);
 
         $this->type->buildView($view, $form, $this->defaultOptions(['strings' => $strings]));
 
@@ -101,7 +103,7 @@ final class AltchaTypeTest extends TestCase
     public function testBuildViewWithHideBranding(): void
     {
         $view = new FormView();
-        $form = $this->createMock(FormInterface::class);
+        $form = $this->createStub(FormInterface::class);
 
         $this->type->buildView(
             $view,
@@ -117,7 +119,7 @@ final class AltchaTypeTest extends TestCase
     public function testBuildViewWithDisplayAndType(): void
     {
         $view = new FormView();
-        $form = $this->createMock(FormInterface::class);
+        $form = $this->createStub(FormInterface::class);
 
         $this->type->buildView(
             $view,
@@ -133,7 +135,7 @@ final class AltchaTypeTest extends TestCase
     {
         $config = ['minDuration' => 1000, 'floatingOffset' => 20];
         $view = new FormView();
-        $form = $this->createMock(FormInterface::class);
+        $form = $this->createStub(FormInterface::class);
 
         $this->type->buildView($view, $form, $this->defaultOptions(['configuration' => $config]));
 
@@ -143,7 +145,7 @@ final class AltchaTypeTest extends TestCase
     public function testBuildViewWithDebugAndTest(): void
     {
         $view = new FormView();
-        $form = $this->createMock(FormInterface::class);
+        $form = $this->createStub(FormInterface::class);
 
         $this->type->buildView(
             $view,
@@ -159,7 +161,7 @@ final class AltchaTypeTest extends TestCase
     public function testBuildViewWithTimeout(): void
     {
         $view = new FormView();
-        $form = $this->createMock(FormInterface::class);
+        $form = $this->createStub(FormInterface::class);
 
         $this->type->buildView($view, $form, $this->defaultOptions(['timeout' => 30000]));
 
@@ -170,7 +172,7 @@ final class AltchaTypeTest extends TestCase
     public function testBuildViewUserConfigurationOverridesNamedParams(): void
     {
         $view = new FormView();
-        $form = $this->createMock(FormInterface::class);
+        $form = $this->createStub(FormInterface::class);
 
         $this->type->buildView(
             $view,

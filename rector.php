@@ -8,7 +8,7 @@ use Rector\Set\ValueObject\SetList;
 
 return RectorConfig::configure()
     ->withPaths([__DIR__ . '/src', __DIR__ . '/tests'])
-    ->withPhpSets(php82: true)
+    ->withPhpSets(php84: true)
     ->withSets([
         SetList::CODE_QUALITY,
         SetList::DEAD_CODE,
