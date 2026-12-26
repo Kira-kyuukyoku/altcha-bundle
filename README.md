@@ -83,7 +83,7 @@ altcha:
     complexity: low                        # low (5k) | medium (50k) | high (200k) iterations
     expiration: 300                        # challenge lifetime in seconds
     cache_pool: cache.app                  # PSR-6 pool for replay protection
-    script_url: ~                          # null = jsDelivr CDN (see Self-hosting section below)
+    script_url: ~                          # null = jsDelivr CDN, altcha v3 (see Self-hosting section below)
 ```
 
 Generate a secure key:
@@ -233,7 +233,7 @@ The `id` parameter is optional — omit it when you have only one widget per pag
 
 ### Widget i18n
 
-The default CDN build (`altcha.i18n.min.js`) and the AssetMapper import (`altcha/dist/altcha.i18n.js`) **automatically detect the browser language** — no configuration required. If the user's browser is set to French, German, or any supported language, the widget UI adapts accordingly.
+The default CDN build (`altcha.i18n.min.js`) and the AssetMapper import (`altcha/i18n`) **automatically detect the browser language** — no configuration required. If the user's browser is set to French, German, or any supported language, the widget UI adapts accordingly.
 
 The `strings` option is only needed to **override specific strings** (custom wording, brand voice, unsupported language):
 
@@ -278,7 +278,7 @@ In `webpack.config.js`:
 The bundle auto-detects AssetMapper. When detected, `altcha_script()` renders an ES module import instead of a CDN `<script>` tag. Register the i18n build once:
 
 ```bash
-php bin/console importmap:require altcha/dist/altcha.i18n.js
+php bin/console importmap:require altcha/i18n
 ```
 
 That's it — no `script_url` config needed.

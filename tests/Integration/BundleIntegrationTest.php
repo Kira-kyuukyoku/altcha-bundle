@@ -10,6 +10,7 @@ use KiraKyuukyoku\AltchaBundle\Service\VerificationServiceInterface;
 use KiraKyuukyoku\AltchaBundle\Twig\AltchaExtension;
 use KiraKyuukyoku\AltchaBundle\Validator\AltchaValidator;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
@@ -50,7 +51,7 @@ final class BundleIntegrationTest extends KernelTestCase
         $this->assertSame(['GET'], $route->getMethods());
     }
 
-    public function testTwigPathAndFormThemeArePrepended(): void
+    public function testFormThemeTemplateIsDiscoverable(): void
     {
         $twig = self::getContainer()->get('twig');
         $this->assertInstanceOf(Environment::class, $twig);
@@ -64,6 +65,30 @@ final class BundleIntegrationTest extends KernelTestCase
             $loader->exists('@Altcha/form/altcha.html.twig'),
             'Form theme template should be discoverable',
         );
+    }
+
+    public function testFormRowRendersAltchaWidget(): void
+    {
+        $container = self::getContainer();
+        $formFactory = $container->get('test.form.factory');
+        $this->assertInstanceOf(FormFactoryInterface::class, $formFactory);
+        $twig = $container->get('twig');
+        $this->assertInstanceOf(Environment::class, $twig);
+
+        $form = $formFactory->createNamedBuilder('contact')->add('altcha', AltchaType::class)->getForm();
+        $html = $twig->createTemplate('{{ form_row(form.altcha) }}')->render(['form' => $form->createView()]);
+
+        $this->assertStringContainsString('<altcha-widget', $html);
+        $this->assertStringContainsString('name="contact[altcha]"', $html);
+        $this->assertStringContainsString('challenge="/altcha/challenge"', $html);
+    }
+
+    public function testScriptUsesAssetMapperWhenInstalled(): void
+    {
+        $extension = self::getContainer()->get(AltchaExtension::class);
+        $this->assertInstanceOf(AltchaExtension::class, $extension);
+
+        $this->assertStringContainsString("import 'altcha/i18n'", $extension->renderScript());
     }
 
     public function testValidatorTranslationsAreLoaded(): void

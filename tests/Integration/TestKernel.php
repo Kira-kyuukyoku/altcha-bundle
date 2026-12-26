@@ -73,6 +73,8 @@ final class TestKernel extends Kernel
             ['hmac_key' => self::HMAC_KEY],
             $this->altchaConfig,
         ));
+
+        $container->services()->alias('test.form.factory', 'form.factory')->public();
     }
 
     protected function configureRoutes(RoutingConfigurator $routes): void
